@@ -1,16 +1,17 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import {Assistant} from "next/font/google"
+import { ToastContainer } from 'react-toastify';
+import GlobalProvider from "@/Customcomponents/GlobalProvider";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const assistantFont = Assistant({
+  weight:["400","500", "600", "700","800"],
+  subsets:['latin'],
+  display:"swap"
+})
+
+
 
 export const metadata: Metadata = {
   title: "Create Next App",
@@ -25,9 +26,14 @@ export default function RootLayout({
   return (
     <html lang="en">
       <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased`}
+     
+        className={`${assistantFont.className} antialiased`}
       >
+        <GlobalProvider>
+        <ToastContainer/>
         {children}
+        </GlobalProvider>
+        
       </body>
     </html>
   );
